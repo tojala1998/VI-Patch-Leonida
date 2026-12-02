@@ -17,7 +17,7 @@ VI-Patch is a set of patches for Grand Theft Auto VI. Use them with [PS Patch Sy
 
 ## Leonida compatibility build
 
-This resident variant targets GTA VI PPSA38500 01.002.001. It uses L3 + Triangle for the camera toggle, reloads `vipatch.txt` on each GTA VI launch, and supports `Unlock hidden settings=1` for the game's first-person Camera and Controller settings.
+This resident variant targets GTA VI PPSA38500 01.002.001. It uses L3 + Circle for the camera toggle, reloads `vipatch.txt` on each GTA VI launch, and supports `Unlock hidden settings=1` for the game's first-person Camera and Controller settings.
 
 With Leonida, keep VI-Patch's `No clothing=0` because the two mods share a hook. If Leonida is managing post effects, leave the corresponding VI-Patch switches off.
 
@@ -51,7 +51,7 @@ The camera sliders unlocked by `Unlock hidden settings` include first-person FOV
 
 - **Close game fix**: fixes the hang and the `CE-108255-1` error when you close the game. Made by [Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches).
 
-- **First person**: press **L3** + **Triangle** to switch between first and third person.
+- **First person**: press **L3** + **Circle** to switch between first and third person.
 
 - **Skip intro logos**: the Rockstar logo movie is skipped, so the game goes straight to loading.
 
