@@ -1,121 +1,21 @@
-<h1 align="center">VI-Patch</h1>
+# VI-Patch for Leonida
 
-<p align="center">
-  <strong>Patches for Grand Theft Auto VI PS5.</strong><br>
-</p>
+VI-Patch with **L3 + Circle** as the first-person shortcut, built for compatibility with the **Leonida mod menu**. Targets GTA VI on PS5, title ID `PPSA38500`, game build `01.002.001`.
 
-<p align="center">
-  <code>PPSA38500</code> &nbsp;&middot;&nbsp;
-  <code>v01.002.001</code>
-</p>
+## v1.9.1
 
----
+This build is based on [ZiZc3's VI-Patch v1.9.1 release](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.1). It includes No Camera Shake, the improved custom radio, color filters and filter strength, gyro aim, freecam, and the newer first-person FOV controls. The resident ELF reads `/data/vi-patch/vipatch.txt` on launch and rereads it when GTA VI starts again.
 
-VI-Patch is a set of patches for Grand Theft Auto VI. Use them with [PS Patch System](https://github.com/illusionyy/ps-patch-system), or with the **VI-Patch Payload**.
+## Leonida compatibility
 
----
+- **L3 + Circle** switches first person on foot. **L3 + Square** opens our [Leonida Autoloader](https://github.com/tojala1998/OpenLeonidaLoader/releases) menu.
+- The defaults enable First person, Weather fix, Skip intro logos, Close game fix, and Unlock hidden settings. That last option exposes the game's first-person camera and controller settings.
+- Keep **No clothing**, **No Vignette**, **No Dark Edges**, **No depth of field**, and **No lens flare** disabled in VI-Patch when Leonida manages them. They share game locations. The supplied configuration also keeps the FPS patches, **120 Hz**, third-person **FOV**, and new optional features disabled by default.
+- The ELF honors existing explicit settings. When upgrading from our v1.6 build, set **`FOV=0`** in `vipatch.txt` if it contains the old `FOV=1` entry. The old build ignored this key, and v1.9.1 reads it. The included `vipatch.txt` is a reference profile for first-time setup. Keep your other existing settings and visual presets when merging it.
+- Choose one of the ELF or the XML for a game session. The XML carries the matching shortcut for PS Patch System. The ELF includes the upstream resident and menu features.
 
-## Leonida compatibility build
+## Reproduce the release
 
-This resident variant targets GTA VI PPSA38500 01.002.001. It uses L3 + Circle for the camera toggle, reloads `vipatch.txt` on each GTA VI launch, and supports `Unlock hidden settings=1` for the game's first-person Camera and Controller settings.
+Run `python build_release.py <new-output-directory>` with Python 3. The script downloads and verifies the pinned upstream v1.9.1 assets, changes the first-person shortcut and defaults, and writes the release assets and SHA-256 checksums. The legacy `src` snapshot is the source of the v1.6 compatibility release.
 
-With Leonida, keep VI-Patch's `No clothing=0` because the two mods share a hook. If Leonida is managing post effects, leave the corresponding VI-Patch switches off.
-
-### Unsupported config keys
-
-The compatibility ELF logs these keys as unknown if an existing config contains them. Set them in a standard upstream build if you need the associated VI-Patch features.
-
-- `720p`
-- `Weather fix Classic`
-- `Uncensored`
-- `No Dark Edges`
-- `PS5 preset on PS5 Pro with PSSR`
-- `PS5 preset on PS5 Pro with TAA`
-- `Ultrawide 21:9`
-- `Ultrawide 32:9`
-- `FOV` (the separate third-person adjustment from `fov.txt`)
-
-The camera sliders unlocked by `Unlock hidden settings` include first-person FOV.
-
-## Patches
-
-- **60 FPS**: removes the 30 fps cap. Needs 120 Hz forced on in PS Patch System settings.
-
-- **40 FPS**: locks the game at a steady 40 FPS. Needs 120 Hz output (forced on in PS Patch System settings).
-
-- **1080p**: renders the game at 1080p instead of 1440p. Works on its own (30 FPS) or together with 60 FPS.
-
-- **Weather fix**: on version 01.002.001 the weather gets stuck on sunny days (a game bug). This brings back rain, storms, hurricanes, fog and the four seasons.
-
-- **Uncensored Experimental Patch**: Australia/New Zealand version Restores the removed items and their stamina boost.
-
-- **Close game fix**: fixes the hang and the `CE-108255-1` error when you close the game. Made by [Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches).
-
-- **First person**: press **L3** + **Circle** to switch between first and third person.
-
-- **Skip intro logos**: the Rockstar logo movie is skipped, so the game goes straight to loading.
-
-- **Mandy replaces Lucia**: Lucia becomes Mandy, with her own face, body and outfits. **WORKS ONLY IN NEW GAME**
-
-- **No clothing**: hold **D-pad Down** and press **R3** to take the clothes off. Do it again to put them back on. Works on Jason and Lucia.
-
-- **Unlock hidden settings** (payload only): restores the first-person Camera and Controller settings from the original payload.
-
-- **No Vignette**: no dark corners when you drive fast or aim.
-
-- **No depth of field**: turns off the depth of field effect.
-
-- **No lens flare**: removes lens flares from the sun and lights.
-
----
-
-Use either the XML or the payload, not both.
-
-## Run XML
-
-You need a PS5 with **[PS Patch System](https://github.com/illusionyy/ps-patch-system)** running.
-
-1. Copy `PPSA38500.xml` to `/data/user/patches/xml_prospero/`.
-2. Turn on the patches you want in PS Patch System.
-3. Start the game.
-
-## Run Payload
-
-1. Send `vi-patch.elf` with your payload loader **before** you start the game.
-2. Start the game.
-3. 60 FPS and Weather fix on by default.
-
-The payload stays running and reapplies the enabled patches each time GTA VI starts. Add the ELF to Payload Manager's startup list to arm it after a console boot.
-
-> [!TIP]
-> **Choose your patches** in `/data/vi-patch/vipatch.txt` (made on the first run). Set a patch to `1` for on or `0` for off, then start a new GTA VI session to apply the changes.
->
-> ```ini
-> 60 FPS=1
-> 1080p=0
-> First person=0
-> Unlock hidden settings=1
-> No Vignette=0
-> No depth of field=0
-> No lens flare=0
-> Skip intro logos=0
-> Weather fix=1
-> No clothing=0
-> Mandy replaces Lucia=0
-> Close game fix=0
-> 40 FPS=0 (Needs 120 Hz forced on in PS Patch System settings, for the payload same as XML)
-> Uncensored=0
-> ```
-
-> [!IMPORTANT]
-> The patches are made for game version **01.002.001** only.
-
----
-
-## Credits
-
-- **[PS Patch System](https://github.com/illusionyy/ps-patch-system)** by illusionyy: the patch loader
-- **[Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches)**: the Close game fix
-- **[idarius](https://github.com/idarius)** & **[TaPiOn-](https://github.com/TaPiOn-)**: findings behind the Weather fix
-- **Criminal**: the 60 FPS patch and the frame-time fix for 40 FPS
-- **[HSgod](https://github.com/HSgod/ps5-fpsunlocker-gta6)**: research on the 30 FPS cap and the render resolution also the frame-rate setters
+The v1.9.1 release has passed static checks for hotkeys, defaults, and the documented shared visual and clothing patches. Hardware testing of this release with Leonida is pending.
