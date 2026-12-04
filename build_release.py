@@ -1,4 +1,4 @@
-"""Derive the L3 + Circle variant from the verified upstream release assets."""
+"""Build the Leonida companion or L3 + Circle standalone VI-Patch variant."""
 
 import argparse
 import hashlib
@@ -11,17 +11,19 @@ from pathlib import Path
 from typing import NamedTuple
 
 
-VERSION = "v1.9.1"
+VERSION = "v1.9.2"
 RELEASE = f"https://github.com/ZiZc3/VI-Patch/releases/download/{VERSION}/"
 DIGESTS = {
-    "vi-patch.elf": "38334bccd19fa12fe86b430b41873c0c635ec558c51f3ff53f03a487fa48eb2b",
+    "vi-patch.elf": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05",
     "PPSA38500-XML.zip": "fcfc29aa37541281c5a622b9123994ea93c908a82483ffada940b1f465f0da07",
 }
 GAME_BUILD = "01.002.001"
-ENABLED_BY_DEFAULT = {
+STANDALONE_DEFAULTS = {
     "First person", "Weather fix", "Skip intro logos", "Close game fix",
     "Unlock hidden settings",
 }
+STANDALONE_CONFIG = b"vipatch.txt"
+COMPANION_CONFIG = b"extras.conf"
 BINDING = (
     b"8b0d41a30f0581e10024000081f9002400000f85274dc5fb"
     b"8b0d2da30f0581e10024000081f9002400000f840f4dc5fb"
@@ -66,7 +68,7 @@ def string_at(data, start, limit):
     return bytes(data[start:end]).decode("ascii")
 
 
-def apply_defaults(elf):
+def apply_defaults(elf, enabled_groups):
     # The published little-endian x86-64 ELF retains the GROUPS symbol.
     if elf[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", elf, 18)[0] != 62:
         raise ValueError("Unexpected ELF format")
@@ -121,24 +123,18 @@ def apply_defaults(elf):
         name = string_at(elf, text.offset + name_address - text.address, text.offset + text.size)
         if name in defaults:
             raise ValueError(f"Duplicate patch group {name!r}")
-        defaults[name] = int(name in ENABLED_BY_DEFAULT)
+        defaults[name] = int(name in enabled_groups)
         struct.pack_into("<i", elf, offset + 8, defaults[name])
-    if not ENABLED_BY_DEFAULT <= defaults.keys() or not {"120 Hz", "FOV", "60 FPS", "No clothing"} <= defaults.keys():
+    required = STANDALONE_DEFAULTS | {
+        "120 Hz", "FOV", "60 FPS", "No clothing", "Gyro aim",
+        "No Camera Shake", "Custom radio",
+    }
+    if not required <= defaults.keys():
         raise ValueError("Required compatibility settings are missing")
     return defaults
 
 
-def build():
-    if BINDING.count(b"00240000") != 5:
-        raise ValueError("Unexpected first-person binding operands")
-    original = fetch_verified("vi-patch.elf")
-    variant = bytearray(replace_once(original, BINDING, CIRCLE_BINDING))
-    help_text = CONFIG_HELP.replace(b"R3 + D-pad Right", b"L3 + Circle")
-    variant = replace_once(variant, CONFIG_HELP, help_text.ljust(len(CONFIG_HELP)))
-    defaults = apply_defaults(variant)
-    if len(variant) != len(original):
-        raise ValueError("ELF size changed")
-
+def build_standalone_xml():
     archive = fetch_verified("PPSA38500-XML.zip")
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
         original_xml = bundle.read(f"{GAME_BUILD}/PPSA38500.xml")
@@ -149,16 +145,51 @@ def build():
     ]
     if len(first_person) != 1 or first_person[0].get("AppVer") != GAME_BUILD:
         raise ValueError("Unexpected XML first-person patch target")
-    config = "# VI-Patch Leonida compatibility defaults. 1 = on, 0 = off.\n"
-    config += "".join(f"{name}={enabled}\n" for name, enabled in defaults.items())
-    return {"vi-patch.elf": variant, "PPSA38500.xml": xml, "vipatch.txt": config.encode("ascii")}
+    return xml
+
+
+def use_companion_config(elf):
+    if len(STANDALONE_CONFIG) != len(COMPANION_CONFIG) or elf.count(STANDALONE_CONFIG) != 5:
+        raise ValueError("Unexpected upstream configuration file references")
+    return elf.replace(STANDALONE_CONFIG, COMPANION_CONFIG)
+
+
+def build(standalone=False):
+    if BINDING.count(b"00240000") != 5:
+        raise ValueError("Unexpected first-person binding operands")
+    original = fetch_verified("vi-patch.elf")
+    variant = bytearray(replace_once(original, BINDING, CIRCLE_BINDING))
+    help_text = CONFIG_HELP.replace(b"R3 + D-pad Right", b"L3 + Circle")
+    variant = replace_once(variant, CONFIG_HELP, help_text.ljust(len(CONFIG_HELP)))
+    if not standalone:
+        variant = use_companion_config(variant)
+    defaults = apply_defaults(variant, STANDALONE_DEFAULTS if standalone else set())
+    if len(variant) != len(original):
+        raise ValueError("ELF size changed")
+
+    name = STANDALONE_CONFIG if standalone else COMPANION_CONFIG
+    config = "# VI-Patch standalone defaults. 1 = on, 0 = off.\n" if standalone else (
+        "# Additional options for Leonida v0.5b. All patches start off.\n"
+        "# Available extras include Gyro aim, No Camera Shake, and Custom radio.\n"
+        "# Unlock hidden settings exposes VI-Patch camera and picture rows.\n"
+        "# Leave patches already provided by Leonida off here.\n"
+    )
+    config += "".join(f"{key}={enabled}\n" for key, enabled in defaults.items())
+    assets = {"vi-patch.elf": variant, name.decode("ascii"): config.encode("ascii")}
+    if standalone:
+        assets["PPSA38500.xml"] = build_standalone_xml()
+    return assets
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--standalone", action="store_true",
+        help="build with the L3 + Circle defaults, vipatch.txt, and XML",
+    )
     args = parser.parse_args()
-    assets = build()
+    assets = build(standalone=args.standalone)
     assets["SHA256SUMS"] = "".join(
         f"{sha256(data)}  {name}\n" for name, data in assets.items()
     ).encode("ascii")

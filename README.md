@@ -1,21 +1,26 @@
 # VI-Patch for Leonida
 
-VI-Patch with **L3 + Circle** as the first-person shortcut, built for compatibility with the **Leonida mod menu**. Targets GTA VI on PS5, title ID `PPSA38500`, game build `01.002.001`.
+A VI-Patch companion for the **Leonida mod menu** on GTA VI PS5, title ID `PPSA38500`, game build `01.002.001`. The standalone variant uses **L3 + Circle** for first person.
 
-## v1.9.1
+## Companion for Leonida v0.5b
 
-This build is based on [ZiZc3's VI-Patch v1.9.1 release](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.1). It includes No Camera Shake, the improved custom radio, color filters and filter strength, gyro aim, freecam, and the newer first-person FOV controls. The resident ELF reads `/data/vi-patch/vipatch.txt` on launch and rereads it when GTA VI starts again.
+The companion uses [ZiZc3's VI-Patch v1.9.2](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.2). Its configuration is `/data/vi-patch/extras.conf`, with every patch off by default. Your older `vipatch.txt` belongs to the standalone build. The separate file keeps its enabled patches from carrying over when you switch to the companion.
 
-## Leonida compatibility
+| Extra | How it differs from Leonida v0.5b |
+| --- | --- |
+| Gyro aim | VI-Patch v1.9.2 adds separate horizontal and vertical sensitivity and inversion. |
+| Color filters | The VI-PATCH Picture tab has a dedicated filter selector and strength control. `Unlock hidden settings=1` exposes that tab. |
+| No Camera Shake | Covers explosions and fast driving as well as shooting. Leonida documents a recoil-shake control. |
+| Custom radio | Plays local FLAC, OGG and WAV as well as MP3. v1.9.2 improves tag display, track skipping, volume and save-load stability. Leonida Player covers local MP3s. |
 
-- **L3 + Circle** switches first person on foot. **L3 + Square** opens our [Leonida Autoloader](https://github.com/tojala1998/OpenLeonidaLoader/releases) menu.
-- The defaults enable First person, Weather fix, Skip intro logos, Close game fix, and Unlock hidden settings. That last option exposes the game's first-person camera and controller settings.
-- Keep **No clothing**, **No Vignette**, **No Dark Edges**, **No depth of field**, and **No lens flare** disabled in VI-Patch when Leonida manages them. They share game locations. The supplied configuration also keeps the FPS patches, **120 Hz**, third-person **FOV**, and new optional features disabled by default.
-- The ELF honors existing explicit settings. When upgrading from our v1.6 build, set **`FOV=0`** in `vipatch.txt` if it contains the old `FOV=1` entry. The old build ignored this key, and v1.9.1 reads it. The included `vipatch.txt` is a reference profile for first-time setup. Keep your other existing settings and visual presets when merging it.
-- Choose one of the ELF or the XML for a game session. The XML carries the matching shortcut for PS Patch System. The ELF includes the upstream resident and menu features.
+Leave first person, FPS, 120 Hz, FOV, freecam, resolution, ultrawide, PS5 Pro presets, weather fixes, intro skip, close-game fix, clothing and model swaps, the regional patch, and the shared lens and screen effects off in this profile. Use Leonida's VI-Patches menu for the options it provides. Leonida v0.5b opens with **R3 + D-pad Right** by default. [Leonida v0.5b changelog](https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b/CHANGELOG.txt)
 
-## Reproduce the release
+Keep VI-Patch Custom radio and Leonida Player/AirPlay in separate sessions until radio coexistence is tested. The companion configuration was checked offline. Running both payloads together on the console has yet to be verified.
 
-Run `python build_release.py <new-output-directory>` with Python 3. The script downloads and verifies the pinned upstream v1.9.1 assets, changes the first-person shortcut and defaults, and writes the release assets and SHA-256 checksums. The legacy `src` snapshot is the source of the v1.6 compatibility release.
+## Build
 
-The v1.9.1 release has passed static checks for hotkeys, defaults, and the documented shared visual and clothing patches. Hardware testing of this release with Leonida is pending.
+Run `python build_release.py <new-output-directory>` to generate `vi-patch.elf`, `extras.conf`, and the SHA-256 checksums for the companion. Set only the additional options you want in `extras.conf`. The resident ELF reads the file when GTA VI starts.
+
+Run `python build_release.py --standalone <new-output-directory>` for the existing **L3 + Circle** profile, `vipatch.txt`, and optional PS Patch System XML. The standalone profile enables First person, Weather fix, Skip intro logos, Close game fix, and Unlock hidden settings by default. Choose one delivery method per game session.
+
+Both builds verify the official release assets before applying the profile. The `src` snapshot documents the older v1.6 compatibility release.
