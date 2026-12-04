@@ -22,6 +22,7 @@ STANDALONE_DEFAULTS = {
     "First person", "Weather fix", "Skip intro logos", "Close game fix",
     "Unlock hidden settings",
 }
+COMPANION_DEFAULTS = {"First person"}
 STANDALONE_CONFIG = b"vipatch.txt"
 COMPANION_CONFIG = b"extras.conf"
 BINDING = (
@@ -163,16 +164,17 @@ def build(standalone=False):
     variant = replace_once(variant, CONFIG_HELP, help_text.ljust(len(CONFIG_HELP)))
     if not standalone:
         variant = use_companion_config(variant)
-    defaults = apply_defaults(variant, STANDALONE_DEFAULTS if standalone else set())
+    defaults = apply_defaults(variant, STANDALONE_DEFAULTS if standalone else COMPANION_DEFAULTS)
     if len(variant) != len(original):
         raise ValueError("ELF size changed")
 
     name = STANDALONE_CONFIG if standalone else COMPANION_CONFIG
     config = "# VI-Patch standalone defaults. 1 = on, 0 = off.\n" if standalone else (
-        "# Additional options for Leonida v0.5b. All patches start off.\n"
+        "# VI-Patch companion for Leonida v0.5b. First person uses L3 + Circle.\n"
+        "# Keep the first-person patch off in Leonida when using this shortcut.\n"
         "# Available extras include Gyro aim, No Camera Shake, and Custom radio.\n"
         "# Unlock hidden settings exposes VI-Patch camera and picture rows.\n"
-        "# Leave patches already provided by Leonida off here.\n"
+        "# The other patches start off. Leave shared options with Leonida.\n"
     )
     config += "".join(f"{key}={enabled}\n" for key, enabled in defaults.items())
     assets = {"vi-patch.elf": variant, name.decode("ascii"): config.encode("ascii")}
