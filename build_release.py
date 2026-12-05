@@ -11,11 +11,11 @@ from pathlib import Path
 from typing import NamedTuple
 
 
-VERSION = "v1.9.3"
+VERSION = "v1.9.4"
 RELEASE = f"https://github.com/ZiZc3/VI-Patch/releases/download/{VERSION}/"
 DIGESTS = {
-    "vi-patch.elf": "58eeca5798b58d480a256283c4814877fc721faddb09ea8dcdd4e72c6778785a",
-    "PPSA38500-XML.zip": "fcfc29aa37541281c5a622b9123994ea93c908a82483ffada940b1f465f0da07",
+    "vi-patch.elf": "a1f304f23f776e123e6ab5c24dbfc48d578c7fda5041dd7eba7886d222ca444a",
+    "PPSA38500-XML.zip": "d5d66a471f37e1260322e7ea98b12a51574efb9f0a2909076423e03a26698cc8",
 }
 GAME_BUILD = "01.002.001"
 STANDALONE_DEFAULTS = {

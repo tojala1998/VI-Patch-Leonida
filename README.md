@@ -4,7 +4,7 @@ A VI-Patch companion for the **Leonida mod menu** on GTA VI PS5, title ID `PPSA3
 
 ## Companion for Leonida v0.5b
 
-The companion uses [ZiZc3's VI-Patch v1.9.3](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.3). Its configuration is `/data/vi-patch/extras.conf`, with **First person** as the only enabled default. Your older `vipatch.txt` belongs to the standalone build. The separate file keeps its enabled patches from carrying over when you switch to the companion.
+The companion uses [ZiZc3's VI-Patch v1.9.4](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.4). Its configuration is `/data/vi-patch/extras.conf`, with **First person** as the only enabled default. Your older `vipatch.txt` belongs to the standalone build. The separate file keeps its enabled patches from carrying over when you switch to the companion.
 
 | Extra | How it differs from Leonida v0.5b |
 | --- | --- |
@@ -17,7 +17,13 @@ Keep the first-person patch off in Leonida so VI-Patch owns the camera toggle. L
 
 Leave FPS, 120 Hz, FOV, freecam, resolution, ultrawide, PS5 Pro presets, weather fixes, intro skip, close-game fix, clothing and model swaps, the regional patch, and the shared lens and screen effects off in this profile. Use Leonida's VI-Patches menu for those options. [Leonida v0.5b changelog](https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b/CHANGELOG.txt)
 
-This update keeps the same config file and settings. Custom radio stays off by default. Keep VI-Patch Custom radio and Leonida Player/AirPlay in separate sessions until radio coexistence is tested. The companion configuration was checked offline. Running both payloads together on the console has yet to be verified.
+Existing `extras.conf` settings carry forward. Custom radio stays off by default. Keep VI-Patch Custom radio and Leonida Player/AirPlay in separate sessions until radio coexistence is tested. The companion configuration was checked offline. Running both payloads together on the console has yet to be verified.
+
+## New in v1.9.4
+
+The companion includes the upstream **Gore dead bodies** toggle and **Dismemberment** slider. Both start off. Existing profiles carry forward without a migration. The toggle uses `extras.conf`, and the slider saves its value in `/data/vi-patch/dismrow.txt`. The slider starts at 0 when that file is absent.
+
+Leonida v0.5b also includes Blood & Gore controls. Leave the VI-Patch gore settings off when using those controls. Test the VI-Patch gore settings in a separate session if you want to try them.
 
 ## Build
 
