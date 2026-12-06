@@ -4,7 +4,7 @@ A VI-Patch companion for the **Leonida mod menu** on GTA VI PS5, title ID `PPSA3
 
 ## Companion for Leonida v0.5b
 
-The companion uses [ZiZc3's VI-Patch v1.9.4](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.4). Its configuration is `/data/vi-patch/extras.conf`, with **First person** as the only enabled default. Your older `vipatch.txt` belongs to the standalone build. The separate file keeps its enabled patches from carrying over when you switch to the companion.
+The companion uses [ZiZc3's VI-Patch v1.9.5](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.9.5). Its configuration is `/data/vi-patch/extras.conf`, with **First person** as the only enabled default. Your older `vipatch.txt` belongs to the standalone build. The separate file keeps its enabled patches from carrying over when you switch to the companion.
 
 | Extra | How it differs from Leonida v0.5b |
 | --- | --- |
@@ -19,9 +19,15 @@ Leave FPS, 120 Hz, FOV, freecam, resolution, ultrawide, PS5 Pro presets, weather
 
 Existing `extras.conf` settings carry forward. Custom radio stays off by default. Keep VI-Patch Custom radio and Leonida Player/AirPlay in separate sessions until radio coexistence is tested. The companion configuration was checked offline. Running both payloads together on the console has yet to be verified.
 
-## New in v1.9.4
+## New in v1.9.5
 
-The companion includes the upstream **Gore dead bodies** toggle and **Dismemberment** slider. Both start off. Existing profiles carry forward without a migration. The toggle uses `extras.conf`, and the slider saves its value in `/data/vi-patch/dismrow.txt`. The slider starts at 0 when that file is absent.
+Upstream adds **Explosion dismemberment** and **No criminal profile**, which holds the in-game profile at Professional. Both options default to off in `extras.conf`. The companion reads your existing settings and uses these defaults for options missing from the file.
+
+Leonida v0.5b lists a Criminal profile option. If you use it, leave VI-Patch's No criminal profile off.
+
+## Gore settings
+
+The **Gore dead bodies** toggle and **Dismemberment** slider introduced in v1.9.4 are also available. Both start off. Existing profiles carry forward without a migration. The toggle uses `extras.conf`, and the slider saves its value in `/data/vi-patch/dismrow.txt`. The slider starts at 0 when that file is absent.
 
 Leonida v0.5b also includes Blood & Gore controls. Leave the VI-Patch gore settings off when using those controls. Test the VI-Patch gore settings in a separate session if you want to try them.
 
