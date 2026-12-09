@@ -1,6 +1,6 @@
 # VI-Patch for Leonida
 
-A VI-Patch companion for the **Leonida mod menu** on GTA VI PS5, title ID `PPSA38500`, game build `01.002.001`. **L3 + Circle** switches between first and third person on foot.
+A VI-Patch companion for the **Leonida mod menu** (by AlexZero) on GTA VI PS5, title ID `PPSA38500`, game build `01.002.001`. **L3 + Circle** switches between first and third person on foot.
 
 ## Companion for Leonida v0.5b
 
@@ -38,3 +38,10 @@ Run `python build_release.py <new-output-directory>` to generate `vi-patch.elf`,
 Run `python build_release.py --standalone <new-output-directory>` for the existing **L3 + Circle** profile, `vipatch.txt`, and optional PS Patch System XML. The standalone profile enables First person, Weather fix, Skip intro logos, Close game fix, and Unlock hidden settings by default. Choose one delivery method per game session.
 
 Both builds verify the official release assets before applying the profile. The `src` snapshot documents the older v1.6 compatibility release.
+
+## Credits
+
+- **[VI-Patch](https://github.com/ZiZc3/VI-Patch)** by [ZiZc3](https://github.com/ZiZc3) and its contributors: the patches this companion packages. The build downloads the official upstream releases.
+- **Leonida mod menu** by **AlexZero**: the menu this companion is made to work with.
+- **[bizkut](https://github.com/bizkut/OpenLeonidaLoader)**: the open-source reconstruction of the Leonida menu.
+- This repository is maintained by tojala1998 and is not affiliated with the authors above.
